@@ -7,9 +7,9 @@ export default function Header() {
   function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
     const formData = new FormData(e.target as HTMLFormElement);
-    const ingredientValue = formData.get("ingredient") as string;
-    if (ingredientValue) {
-      setIngredients((prev) => [...prev, ingredientValue]);
+    const newIngredient = formData.get("ingredient") as string;
+    if (newIngredient) {
+      setIngredients((prev) => [...prev, newIngredient]);
     }
   }
 
@@ -37,7 +37,7 @@ export default function Header() {
                 name="ingredient"
                 aria-label="ingredient"
                 placeholder="e.g. oregano"
-                className="border rounded-md px-2 bg-white border-slate-500/50 p-1 grow-1"
+                className="border rounded-md px-2 bg-white border-slate-500/50 p-1 grow"
               />
               <button
                 type="submit"
